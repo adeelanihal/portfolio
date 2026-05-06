@@ -163,19 +163,76 @@ experiences  and impacts that make people's lives better."
 -Adeela 
 </p>
 </div>
-
 <div class="section" id="contact">
-<h2> Contact</h2>
-<p><strong>Email:</strong> adeelanihal22@gmail.com</p>
-<p><strong>LinkedIn:</strong> linkedin.com/in/adeelanihal</p>
-<p><strong>Instagram:</strong> @starlette_galaxy_22</p>
+<h2>Contact Me</h2>
+
+
+<div class="contact-buttons">
+    <a href="https://www.instagram.com/starlette_galaxy_2?igsh=aG9tOWE4NmlhYjBn" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/in/adeela-nihal?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+    <a href="mailto:adeelanihal22@gmail.com">Email Me</a>
+</div>
+
+
+<form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name">
+    <small class="error" id="nameError"></small>
+
+    <input type="email" id="email" placeholder="Your Email">
+    <small class="error" id="emailError"></small>
+
+    <textarea id="message" placeholder="Your Message"></textarea>
+    <small class="error" id="messageError"></small>
+
+    <button type="submit">Send Message</button>
+</form>
+
 </div>
 
 </div>
+
 
 <div class="footer">
     © 2026 Adeela Nihal | Designed with ❤️
 </div>
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let valid = true;
+
+    // Clear errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("messageError").innerText = "";
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        valid = false;
+    } else if (!email.includes("@")) {
+        document.getElementById("emailError").innerText = "Enter valid email";
+        valid = false;
+    }
+
+    if (message === "") {
+        document.getElementById("messageError").innerText = "Message is required";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Message sent successfully!");
+        document.getElementById("contactForm").reset();
+    }
+});
+</script>
 </body>
 </html>
